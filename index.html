@@ -451,6 +451,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li>Access secured with JWT, refresh-token rotation with reuse detection, scoped API keys and RBAC.</li>
           <li>Traced with OpenTelemetry, metered with Prometheus, documented in OpenAPI. Shipped to Fly.io via Docker and GitHub Actions, with a Next.js backend-for-frontend console.</li>
         </ul>
+        <a class="btn" style="margin-top:18px;padding:9px 14px;font-size:14px" href="https://github.com/Amey-VikramSingh/ledgerflow" target="_blank" rel="noopener">View code on GitHub</a>
         <div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">BullMQ</span><span class="tag">Next.js</span><span class="tag">Docker</span><span class="tag">Fly.io</span></div>
       </div>
       <div class="demo" aria-labelledby="simTitle">
@@ -789,7 +790,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     const box = $('#ghRepos'), live = $('#ghLive');
     try {
       const repos = (await cached('gh-repos', `https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=20`))
-        .filter(r => !r.fork && r.name.toLowerCase() !== `${GH_USER}.github.io`.toLowerCase()).slice(0, 5);
+        .filter(r => !r.fork && ![`${GH_USER}.github.io`, GH_USER].map(x => x.toLowerCase()).includes(r.name.toLowerCase())).slice(0, 5);
       box.innerHTML = repos.length ? repos.map(r => `<a class="item" href="${esc(r.html_url)}" target="_blank" rel="noopener">
           <div class="t"><span>${esc(r.name)}</span><span>${ago(r.pushed_at)}</span></div>
           ${r.description ? `<p>${esc(r.description)}</p>` : ''}
