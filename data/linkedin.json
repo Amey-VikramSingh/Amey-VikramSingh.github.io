@@ -1,0 +1,10 @@
+{
+  "_howto": "Add a post: on LinkedIn click \u2026 > Copy link to post, then add an entry to 'posts' like the example. Newest date shows first.",
+  "_example": {
+    "title": "Shipped Cortex v1",
+    "summary": "One line about the post.",
+    "date": "2026-12-01",
+    "url": "https://www.linkedin.com/posts/..."
+  },
+  "posts": []
+}
